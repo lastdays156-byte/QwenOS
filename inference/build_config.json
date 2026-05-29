@@ -1,0 +1,7 @@
+{
+  "enable_mtp": true,
+  "enable_turboquant": true,
+  "cuda_support": true,
+  "metal_support": false,
+  "build_type": "Release"
+}
