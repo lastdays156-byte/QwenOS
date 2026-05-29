@@ -1,63 +1,56 @@
 ```
 # Dependencies
 node_modules/
-.qwenos/venv/
-.venv/
-venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.qwenos/.env
-.env
-.env.local
-.env.*
-
-# Build artifacts
-build/
-dist/
 target/
 
-# Rust/Cargo
-Cargo.lock
-*.so
-*.dylib
-*.dll
-
-# Tauri
+# Tauri specific
 src-tauri/target/
+**/*.rs.bk
 
-# TypeScript/JavaScript
-*.tsbuildinfo
-*.js.map
-*.ts.map
+# Build artifacts
+dist/
+build/
 
-# Database
-qwenos/documents/lmdb/data.mdb
-qwenos/documents/lmdb/lock.mdb
-
-# Editors
-.vscode/
-.idea/
-*.swp
-*.swo
+# Environment
+.env
+.env.local
+*.env.*
 
 # Logs
 *.log
 
-# Coverage
-.coverage
-coverage/
-htmlcov/
-
 # Temporary files
 *.tmp
+*.swp
+
+# OS generated files
 .DS_Store
 Thumbs.db
 
-# Cache
+# Editors
+.vscode/
+.idea/
+
+# Python (if present)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# MyPy cache
 .mypy_cache/
+
+# PyTest cache
 .pytest_cache/
-.npm/
-.yarn/
+
+# Rust specific
+Cargo.lock
 ```

@@ -1,26 +1,43 @@
 import { writable } from 'svelte/store';
 
-export interface SystemStats {
-  cpu_usage: number;
-  memory_total: number;
-  memory_used: number;
-  memory_available: number;
-  llm_memory_reserved: number;
+export interface SystemState {
+    cpuUsage: number;
+    memoryTotal: number;
+    memoryUsed: number;
+    memoryAvailable: number;
 }
 
-export interface DownloadProgress {
-  downloaded: number;
-  total: number;
-  percentage: number;
+export interface ModelStatus {
+    loaded: boolean;
+    name: string | null;
+    contextSize: number;
+    usedTokens: number;
 }
 
-export const systemStats = writable<SystemStats | null>(null);
-export const downloadProgress = writable<DownloadProgress | null>(null);
-export const contextUsage = writable({
-  total: 32768,
-  used: 0,
-  available: 32768
+export const systemState = writable<SystemState>({
+    cpuUsage: 0,
+    memoryTotal: 0,
+    memoryUsed: 0,
+    memoryAvailable: 0
 });
 
-export const agentThoughts = writable<string[]>([]);
-export const activeAgents = writable<any[]>([]);
+export const modelStatus = writable<ModelStatus>({
+    loaded: false,
+    name: null,
+    contextSize: 0,
+    usedTokens: 0
+});
+
+export const agentLogs = writable<Array<{timestamp: number, message: string, type: string}>>([]);
+
+export function updateSystemState(state: SystemState) {
+    systemState.set(state);
+}
+
+export function updateModelStatus(status: ModelStatus) {
+    modelStatus.set(status);
+}
+
+export function addAgentLog(message: string, type: string = 'info') {
+    agentLogs.update(logs => [...logs, { timestamp: Date.now(), message, type }]);
+}
