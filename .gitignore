@@ -1,3 +1,63 @@
-Since the only added files are `.gitignore` and `plan.md` (both of which are source/config files), and there are no build artifacts, dependencies, or temporary files in the changes, no additional ignores are needed.
+```
+# Dependencies
+node_modules/
+.qwenos/venv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.qwenos/.env
+.env
+.env.local
+.env.*
 
-The current `.gitignore` is empty, and no new patterns need to be added based on the file changes provided.
+# Build artifacts
+build/
+dist/
+target/
+
+# Rust/Cargo
+Cargo.lock
+*.so
+*.dylib
+*.dll
+
+# Tauri
+src-tauri/target/
+
+# TypeScript/JavaScript
+*.tsbuildinfo
+*.js.map
+*.ts.map
+
+# Database
+qwenos/documents/lmdb/data.mdb
+qwenos/documents/lmdb/lock.mdb
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Coverage
+.coverage
+coverage/
+htmlcov/
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Cache
+.mypy_cache/
+.pytest_cache/
+.npm/
+.yarn/
+```
