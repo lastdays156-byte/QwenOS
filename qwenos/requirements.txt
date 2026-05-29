@@ -1,0 +1,20 @@
+# QwenOS - Python Prototype Dependencies
+
+# Core Database
+lmdb>=1.4.1
+
+# Vector Database for Semantic Search
+chromadb>=0.4.22
+
+# Configuration
+pyyaml>=6.0
+
+# HTTP Client (for future API integrations)
+aiohttp>=3.9.0
+requests>=2.31.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Note: Production implementation requires Rust/Tauri for UI
+# See plan.md Section 16.12 for performance optimization details

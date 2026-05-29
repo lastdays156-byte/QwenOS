@@ -1,0 +1,83 @@
+{
+  "tools": {
+    "read": {
+      "name": "read",
+      "description": "Read file contents with full or target mode",
+      "command": "/read",
+      "parameters": {
+        "path": "string (required) - File path to read",
+        "mode": "string (optional) - 'full' or 'target' (default: full)",
+        "start_line": "int (optional) - Start line for target mode",
+        "end_line": "int (optional) - End line for target mode"
+      },
+      "returns": "File content as string",
+      "category": "base",
+      "source_file": null,
+      "requires_approval": false,
+      "enabled": true
+    },
+    "write": {
+      "name": "write",
+      "description": "Write content to file (full overwrite)",
+      "command": "/write",
+      "parameters": {
+        "path": "string (required) - File path to write",
+        "content": "string (required) - Content to write",
+        "mode": "string (optional) - 'full' only for base write"
+      },
+      "returns": "Success message or error",
+      "category": "base",
+      "source_file": null,
+      "requires_approval": true,
+      "enabled": true
+    },
+    "edit": {
+      "name": "edit",
+      "description": "Edit file with precise control (full, target, or line mode)",
+      "command": "/edit",
+      "parameters": {
+        "path": "string (required) - File path to edit",
+        "content": "string (required) - New content",
+        "mode": "string (optional) - 'full', 'target', or 'line'",
+        "start_line": "int (optional) - Start line for target mode",
+        "end_line": "int (optional) - End line for target mode",
+        "insert_line": "int (optional) - Line for insertion",
+        "insert_position": "int (optional) - Character position for precise insertion"
+      },
+      "returns": "Success message or error",
+      "category": "base",
+      "source_file": null,
+      "requires_approval": true,
+      "enabled": true
+    },
+    "search": {
+      "name": "search",
+      "description": "Search for files by pattern",
+      "command": "/search",
+      "parameters": {
+        "pattern": "string (required) - Glob pattern to match",
+        "path": "string (optional) - Directory to search (default: workspace)"
+      },
+      "returns": "List of matching file paths",
+      "category": "base",
+      "source_file": null,
+      "requires_approval": false,
+      "enabled": true
+    },
+    "websearch": {
+      "name": "websearch",
+      "description": "Search the web for information",
+      "command": "/websearch",
+      "parameters": {
+        "query": "string (required) - Search query"
+      },
+      "returns": "List of search results with title, url, snippet",
+      "category": "base",
+      "source_file": null,
+      "requires_approval": false,
+      "enabled": true
+    }
+  },
+  "mcp_servers": [],
+  "last_updated": "2026-05-26T20:12:31.750358"
+}
